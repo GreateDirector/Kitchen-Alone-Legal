@@ -211,6 +211,27 @@
     margin: 0 auto;
     z-index: 1;
   }
+  @media (max-width: 639px) {
+    .hero {
+      justify-content: flex-start;
+      padding: clamp(12px, 3vw, 24px) clamp(12px, 3vw, 20px) clamp(16px, 4vw, 28px);
+    }
+    .hero-logo {
+      width: min(100%, 112px);
+      max-width: 112px;
+      margin-bottom: 10px;
+    }
+    .hero-headline {
+      margin-bottom: 8px;
+    }
+    .hero-line1, .hero-line2 {
+      font-size: clamp(20px, 6.2vw, 28px);
+    }
+    .hero p {
+      margin-bottom: 12px;
+      font-size: clamp(13px, 3.4vw, 15px);
+    }
+  }
   .hero-logo-wrap {
     position: relative;
     z-index: 0;
@@ -284,8 +305,16 @@
     display: flex;
     gap: 12px;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     margin: 16px auto;
+    width: 100%;
+    max-width: 900px;
+  }
+  @media (min-width: 1024px) {
+    .feature-chips {
+      flex-wrap: nowrap;
+    }
   }
   .chip {
     display: flex;
@@ -295,15 +324,52 @@
     background: rgba(255,255,255,0.1);
     border-radius: 8px;
     padding: 8px 16px;
+    flex: 0 1 auto;
+    white-space: nowrap;
   }
   .chip img {
     width: 20px;
     height: 20px;
     object-fit: contain;
+    flex-shrink: 0;
+  }
+  .chip-emoji {
+    font-size: 20px;
+    line-height: 1;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
   .chip span {
     font-size: 14px;
     color: #ffffff;
+  }
+  @media (max-width: 639px) {
+    .feature-chips {
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px auto;
+      max-width: 100%;
+    }
+    .chip {
+      padding: 6px 10px;
+      gap: 6px;
+    }
+    .chip img {
+      width: 16px;
+      height: 16px;
+    }
+    .chip-emoji {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+    .chip span {
+      font-size: 12px;
+    }
   }
 
   .app-badge {
@@ -328,22 +394,15 @@
   .app-store-badge-link {
     display: inline-flex;
     align-items: center;
+    flex: 0 1 auto;
+    max-width: calc(50% - 5px);
   }
   .app-store-badge-link img {
     height: 56px;
     width: auto;
+    max-width: 100%;
     transition: opacity 0.2s;
     display: block;
-  }
-  @media (max-width: 768px) {
-    .app-store-badge-link img {
-      height: 54px;
-    }
-  }
-  @media (max-width: 480px) {
-    .app-store-badge-link img {
-      height: 44px;
-    }
   }
   .app-store-badge-link:hover img {
     opacity: 0.85;
@@ -365,28 +424,37 @@
   .google-play-badge-link {
     display: inline-flex;
     align-items: center;
+    flex: 0 1 auto;
+    max-width: calc(50% - 5px);
   }
   .google-play-badge-link img {
     height: 56px;
     width: auto;
+    max-width: 100%;
     transition: opacity 0.2s;
     display: block;
   }
   @media (max-width: 768px) {
     .google-play-badge-link img,
     .app-store-badge-link img {
-      height: 46px;
+      height: 48px;
+    }
+    .badge-row {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 10px;
     }
   }
   @media (max-width: 480px) {
     .google-play-badge-link img,
     .app-store-badge-link img {
-      height: 38px;
+      height: 44px;
     }
     .badge-row {
       flex-direction: row;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: nowrap;
+      margin-top: 6px;
     }
   }
   .google-play-badge-link:hover img {
@@ -1071,6 +1139,10 @@
     <div class="chip">
       <img src="icons/icon_calendar.png" alt="Meal Planning">
       <span data-i18n="chip_meal">Meal Planning</span>
+    </div>
+    <div class="chip">
+      <span class="chip-emoji" aria-hidden="true">🛒</span>
+      <span data-i18n="feat_shop_title">Shopping List</span>
     </div>
     <div class="chip">
       <span class="chip-emoji">💧</span>
