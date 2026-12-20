@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon/icon-512.png">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0f1a11;
@@ -798,6 +798,12 @@
     font-weight: 700;
     color: var(--text);
   }
+  .pricing-price .usd {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.92em;
+    vertical-align: 0.04em;
+  }
   .pricing-period {
     font-size: 14px;
     color: var(--secondary);
@@ -847,12 +853,6 @@
     color: var(--secondary);
     font-size: 14px;
     margin-top: 16px;
-  }
-  @media (max-width: 1099px) {
-    .pricing-row:not(.pricing-show-all) .pricing-card:nth-child(2),
-    .pricing-row:not(.pricing-show-all) .pricing-card:nth-child(3) {
-      display: none;
-    }
   }
   @media (min-width: 1100px) {
     .pricing-headline { font-size: 40px; }
@@ -1302,7 +1302,6 @@
   <h2 class="pricing-headline" data-i18n="pricing_headline">Plans for Every Kitchen</h2>
   <p class="pricing-subtitle" data-i18n="pricing_subtitle">Start free. Upgrade when you're ready.</p>
   <div class="pricing-row" id="pricing-cards"></div>
-  <button type="button" class="pricing-toggle" id="pricingToggle" data-i18n="plans_see_all" aria-expanded="false">See all 5 plans</button>
   <p class="pricing-note" data-i18n="planweek_trial_note">Plan Week has a free one-time trial: a 3-day plan.</p>
 </section>
 
@@ -1604,31 +1603,31 @@ const i18n = {
 
 const pricingPlans = {
   en: [
-    { name: "Free", price: "$0", period: "forever", features: ["2 recipes / day", "Toaster only", "Save up to 10 recipes", "Guest mode — no sign-up needed"] },
+    { name: "Free", price: "$0", period: "forever", features: ["3 recipes / day", "Toaster only", "Save up to 10 recipes", "Guest mode — no sign-up needed"] },
     { name: "Starter", price: "$0.99", period: "/ month", features: ["3 recipes / day", "Toaster only", "Unlimited saved recipes"] },
-    { name: "Home Cook", price: "$2.99", period: "/ month", features: ["5 recipes / day", "Toaster + Air Fryer", "Meal Planner included", "No banner ads"] },
-    { name: "Pro Cook", price: "$6.99", period: "/ month", badge: "Most Popular", features: ["7 recipes / day", "All appliances", "Meal Planner included", "No ads ever", "All brand recipes"] },
+    { name: "Home Cook", price: "$2.99", period: "/ month", badge: "Most Popular", features: ["5 recipes / day", "Toaster + Air Fryer", "Meal Planner included", "No banner ads"] },
+    { name: "Pro Cook", price: "$6.99", period: "/ month", features: ["7 recipes / day", "All appliances", "Meal Planner included", "No ads ever", "All brand recipes"] },
     { name: "Family", price: "$9.99", period: "/ month", features: ["Everything in Pro Cook", "Up to 3 linked accounts", "Care Mode guardian alerts", "Alerts when a meal or water is skipped"] }
   ],
   ru: [
-    { name: "Бесплатно", price: "$0", period: "навсегда", features: ["2 рецепта в день", "Только тостер", "Сохранить до 10 рецептов", "Гостевой режим — без регистрации"] },
+    { name: "Бесплатно", price: "$0", period: "навсегда", features: ["3 рецепта в день", "Только тостер", "Сохранить до 10 рецептов", "Гостевой режим — без регистрации"] },
     { name: "Стартер", price: "$0.99", period: "/ месяц", features: ["3 рецепта в день", "Только тостер", "Безлимитное сохранение"] },
-    { name: "Домашний повар", price: "$2.99", period: "/ месяц", features: ["5 рецептов в день", "Тостер + Аэрофритюрница", "Планировщик питания", "Без баннерной рекламы"] },
-    { name: "Про повар", price: "$6.99", period: "/ месяц", badge: "Самый популярный", features: ["7 рецептов в день", "Все приборы", "Планировщик питания", "Без рекламы навсегда", "Все брендовые рецепты"] },
+    { name: "Домашний повар", price: "$2.99", period: "/ месяц", badge: "Самый популярный", features: ["5 рецептов в день", "Тостер + Аэрофритюрница", "Планировщик питания", "Без баннерной рекламы"] },
+    { name: "Про повар", price: "$6.99", period: "/ месяц", features: ["7 рецептов в день", "Все приборы", "Планировщик питания", "Без рекламы навсегда", "Все брендовые рецепты"] },
     { name: "Семейный", price: "$9.99", period: "/ месяц", features: ["Всё из Про повара", "До 3 связанных аккаунтов", "Режим заботы — алерты опекуна", "Оповещения, если пропущена еда или вода"] }
   ],
   es: [
-    { name: "Gratis", price: "$0", period: "para siempre", features: ["2 recetas / día", "Solo tostadora", "Guardar hasta 10 recetas", "Modo invitado — sin registro"] },
+    { name: "Gratis", price: "$0", period: "para siempre", features: ["3 recetas / día", "Solo tostadora", "Guardar hasta 10 recetas", "Modo invitado — sin registro"] },
     { name: "Inicial", price: "$0.99", period: "/ mes", features: ["3 recetas / día", "Solo tostadora", "Recetas guardadas ilimitadas"] },
-    { name: "Cocinero casero", price: "$2.99", period: "/ mes", features: ["5 recetas / día", "Tostadora + Freidora de aire", "Planificador incluido", "Sin anuncios banner"] },
-    { name: "Cocinero Pro", price: "$6.99", period: "/ mes", badge: "Más popular", features: ["7 recetas / día", "Todos los electrodomésticos", "Planificador incluido", "Sin anuncios nunca", "Todas las recetas de marca"] },
+    { name: "Cocinero casero", price: "$2.99", period: "/ mes", badge: "Más popular", features: ["5 recetas / día", "Tostadora + Freidora de aire", "Planificador incluido", "Sin anuncios banner"] },
+    { name: "Cocinero Pro", price: "$6.99", period: "/ mes", features: ["7 recetas / día", "Todos los electrodomésticos", "Planificador incluido", "Sin anuncios nunca", "Todas las recetas de marca"] },
     { name: "Familiar", price: "$9.99", period: "/ mes", features: ["Todo en Cocinero Pro", "Hasta 3 cuentas vinculadas", "Alertas del modo cuidado", "Alertas si se omite una comida o el agua"] }
   ],
   fr: [
-    { name: "Gratuit", price: "$0", period: "pour toujours", features: ["2 recettes / jour", "Grille-pain uniquement", "Sauvegarder jusqu'à 10 recettes", "Mode invité — sans inscription"] },
+    { name: "Gratuit", price: "$0", period: "pour toujours", features: ["3 recettes / jour", "Grille-pain uniquement", "Sauvegarder jusqu'à 10 recettes", "Mode invité — sans inscription"] },
     { name: "Débutant", price: "$0.99", period: "/ mois", features: ["3 recettes / jour", "Grille-pain uniquement", "Recettes sauvegardées illimitées"] },
-    { name: "Cuisinier maison", price: "$2.99", period: "/ mois", features: ["5 recettes / jour", "Grille-pain + Friteuse à air", "Planificateur inclus", "Sans bannières publicitaires"] },
-    { name: "Cuisinier Pro", price: "$6.99", period: "/ mois", badge: "Le plus populaire", features: ["7 recettes / jour", "Tous les appareils", "Planificateur inclus", "Sans publicité jamais", "Toutes les recettes de marque"] },
+    { name: "Cuisinier maison", price: "$2.99", period: "/ mois", badge: "Le plus populaire", features: ["5 recettes / jour", "Grille-pain + Friteuse à air", "Planificateur inclus", "Sans bannières publicitaires"] },
+    { name: "Cuisinier Pro", price: "$6.99", period: "/ mois", features: ["7 recettes / jour", "Tous les appareils", "Planificateur inclus", "Sans publicité jamais", "Toutes les recettes de marque"] },
     { name: "Famille", price: "$9.99", period: "/ mois", features: ["Tout dans Cuisinier Pro", "Jusqu'à 3 comptes liés", "Alertes du mode soin", "Alertes si un repas ou l’eau est manqué"] }
   ]
 };
@@ -1772,13 +1771,14 @@ function renderPricing(lang) {
   var plans = pricingPlans[lang];
   var cta = i18n[lang].pricing_cta;
   root.innerHTML = plans.map(function (p, i) {
-    var popular = i === 3;
+    var popular = i === 2;
     var badgeHtml = p.badge ? '<div class="pricing-badge">' + p.badge + '</div>' : '';
     var feats = p.features.map(function (f) { return '<li>✓ ' + f + '</li>'; }).join('');
+    var priceHtml = p.price.charAt(0) === '$' ? '<span class="usd">$</span>' + p.price.slice(1) : p.price;
     return '<article class="feature-card pricing-card' + (popular ? ' pricing-card-popular' : '') + '">' +
       badgeHtml +
       '<h3>' + p.name + '</h3>' +
-      '<div class="pricing-price-row"><span class="pricing-price">' + p.price + '</span> <span class="pricing-period">' + p.period + '</span></div>' +
+      '<div class="pricing-price-row"><span class="pricing-price">' + priceHtml + '</span> <span class="pricing-period">' + p.period + '</span></div>' +
       '<ul class="pricing-features">' + feats + '</ul>' +
       '<a class="app-badge pricing-cta" href="https://apps.apple.com/us/app/kitchen-alone/id6762139861" target="_blank" rel="noopener noreferrer">' + cta + '</a>' +
       '</article>';
@@ -1905,7 +1905,6 @@ function syncLandingLang(lang) {
   if (selected) applyHeroTab(selected, false);
   var featDiet = document.getElementById('featureCardDietaryProfiles');
   if (featDiet && lbl.dietary_stat_aria) featDiet.setAttribute('aria-label', lbl.dietary_stat_aria);
-  updatePricingToggleLabel();
 }
 
 function visibleHeroTabs() {
@@ -1973,28 +1972,6 @@ function applyHeroTab(tab, focusTab) {
     else return;
     e.preventDefault();
     applyHeroTab(tabsNow[next], true);
-  });
-})();
-
-function updatePricingToggleLabel() {
-  var btn = document.getElementById('pricingToggle');
-  var row = document.getElementById('pricing-cards');
-  if (!btn || !row) return;
-  var lang = currentLang();
-  var lbl = i18n[lang] || i18n.en;
-  var open = row.classList.contains('pricing-show-all');
-  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  btn.textContent = open ? lbl.plans_show_fewer : lbl.plans_see_all;
-  btn.setAttribute('data-i18n', open ? 'plans_show_fewer' : 'plans_see_all');
-}
-
-(function initPricingToggle() {
-  var btn = document.getElementById('pricingToggle');
-  var row = document.getElementById('pricing-cards');
-  if (!btn || !row) return;
-  btn.addEventListener('click', function () {
-    row.classList.toggle('pricing-show-all');
-    updatePricingToggleLabel();
   });
 })();
 
