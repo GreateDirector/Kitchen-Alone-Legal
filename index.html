@@ -235,8 +235,14 @@
     line-height: 1.2;
     margin-bottom: 10px;
     max-width: 100%;
+    text-wrap: balance;
+    -webkit-text-wrap: balance;
   }
-  .hero-line1, .hero-line2 { display: block; }
+  .hero-line1, .hero-line2 {
+    display: block;
+    text-wrap: balance;
+    -webkit-text-wrap: balance;
+  }
   .hero-line1 { color: var(--text); font-size: 36px; }
   .hero-line2 { color: var(--gold); font-size: 22px; margin-top: 6px; }
   .hero-sub {
@@ -440,6 +446,13 @@
   .google-play-badge-link:hover img { opacity: 0.85; }
 
   .hero .badge-row { margin-top: 4px; }
+
+  @media (min-width: 640px) and (max-width: 754px) {
+    .hero { padding-top: 112px; }
+  }
+  @media (min-width: 755px) and (max-width: 1023px) {
+    .hero { padding-top: 60px; }
+  }
 
   @media (min-width: 1024px) {
     .hero { padding: 48px 0 40px; }
@@ -1096,10 +1109,10 @@
     <div class="hero-grid">
       <div class="hero-copy">
         <h1 class="hero-headline">
-          <span class="hero-line1" data-i18n="hero_line1">Stop eating eggs every day.</span>
+          <span class="hero-line1" data-i18n="hero_line1">Real meals from what you already have.</span>
           <span class="hero-line2" data-i18n="hero_line2">Never Alone with Kitchen Alone.</span>
         </h1>
-        <p class="hero-sub" data-i18n="hero_subtitle">Tell it what's in your kitchen. Get a real meal made for your air fryer, microwave or toaster oven.</p>
+        <p class="hero-sub" data-i18n="hero_subtitle">Tell it what's in your kitchen. Get a meal made for your air fryer, microwave or toaster oven.</p>
         <div class="badge-row">
           <a class="hero-cta app-store-badge-link"
              href="https://apps.apple.com/us/app/kitchen-alone/id6762139861"
@@ -1306,7 +1319,7 @@
 </section>
 
 <section class="final-cta">
-  <h2 data-i18n="final_cta_heading">Cook something real tonight.</h2>
+  <h2 data-i18n="final_cta_heading">Cook something real today.</h2>
   <div class="badge-row">
     <a class="hero-cta app-store-badge-link"
        href="https://apps.apple.com/us/app/kitchen-alone/id6762139861"
@@ -1355,9 +1368,9 @@ const i18n = {
     nav_features: "Features", nav_pricing: "Pricing", nav_privacy: "Privacy Policy", nav_support: "Support",
     section_features_label: "✦ What's inside", section_pricing_label: "✦ Plans",
     features_heading: "What's inside",
-    hero_line1: "Stop eating eggs every day.",
+    hero_line1: "Real meals from what you already have.",
     hero_line2: "Never Alone with Kitchen Alone.",
-    hero_subtitle: "Tell it what's in your kitchen. Get a real meal made for your air fryer, microwave or toaster oven.",
+    hero_subtitle: "Tell it what's in your kitchen. Get a meal made for your air fryer, microwave or toaster oven.",
     hero_cta: "⬇ Download on App Store",
     hero_trust: "Free to start · 3 recipes a day · no sign-up",
     chip_cook: "Cook",
@@ -1383,7 +1396,7 @@ const i18n = {
     plans_see_all: "See all 5 plans",
     plans_show_fewer: "Show fewer plans",
     planweek_trial_note: "Plan Week has a free one-time trial: a 3-day plan.",
-    final_cta_heading: "Cook something real tonight.",
+    final_cta_heading: "Cook something real today.",
     stats_label: "✦ By the numbers",
     stat_recipes: "Recipes in Database",
     stat_products: "Products via Scan",
@@ -1417,9 +1430,9 @@ const i18n = {
     nav_features: "Функции", nav_pricing: "Тарифы", nav_privacy: "Политика конфиденциальности", nav_support: "Поддержка",
     section_features_label: "✦ Что внутри", section_pricing_label: "✦ Тарифы",
     features_heading: "Что внутри",
-    hero_line1: "Хватит есть яичницу каждый день.",
+    hero_line1: "Настоящая еда из того, что уже есть дома.",
     hero_line2: "Ты никогда не один с Kitchen Alone.",
-    hero_subtitle: "Расскажи, что есть на кухне. Получи настоящее блюдо для аэрогриля, микроволновки или тостера.",
+    hero_subtitle: "Расскажи, что есть на кухне. Получи блюдо для аэрогриля, микроволновки или тостера.",
     hero_cta: "⬇ Скачать в App Store",
     hero_trust: "Бесплатный старт · 3 рецепта в день · без регистрации",
     chip_cook: "Готовка",
@@ -1445,7 +1458,7 @@ const i18n = {
     plans_see_all: "Показать все 5 планов",
     plans_show_fewer: "Показать меньше планов",
     planweek_trial_note: "У Plan Week есть бесплатный разовый пробный период: план на 3 дня.",
-    final_cta_heading: "Приготовь что-то настоящее сегодня вечером.",
+    final_cta_heading: "Приготовь что-то настоящее сегодня.",
     stats_label: "✦ В цифрах",
     stat_recipes: "Рецептов в базе",
     stat_products: "Продуктов через сканер",
@@ -1479,9 +1492,9 @@ const i18n = {
     nav_features: "Funciones", nav_pricing: "Precios", nav_privacy: "Política de privacidad", nav_support: "Soporte",
     section_features_label: "✦ Qué incluye", section_pricing_label: "✦ Planes",
     features_heading: "Qué incluye",
-    hero_line1: "Deja de comer huevos todos los días.",
+    hero_line1: "Comidas de verdad con lo que ya tienes.",
     hero_line2: "Nunca estás solo con Kitchen Alone.",
-    hero_subtitle: "Dile lo que hay en tu cocina. Recibe una comida real para tu freidora de aire, microondas o tostadora.",
+    hero_subtitle: "Dile lo que hay en tu cocina. Recibe una comida hecha para tu freidora de aire, microondas o tostadora.",
     hero_cta: "⬇ Descargar en App Store",
     hero_trust: "Empieza gratis · 3 recetas al día · sin registro",
     chip_cook: "Cocinar",
@@ -1507,7 +1520,7 @@ const i18n = {
     plans_see_all: "Ver los 5 planes",
     plans_show_fewer: "Ver menos planes",
     planweek_trial_note: "Plan Week tiene una prueba gratuita de un solo uso: un plan de 3 días.",
-    final_cta_heading: "Cocina algo real esta noche.",
+    final_cta_heading: "Cocina algo real hoy.",
     stats_label: "✦ En números",
     stat_recipes: "Recetas en la base",
     stat_products: "Productos vía escáner",
@@ -1541,9 +1554,9 @@ const i18n = {
     nav_features: "Fonctionnalités", nav_pricing: "Tarifs", nav_privacy: "Politique de confidentialité", nav_support: "Support",
     section_features_label: "✦ Ce qui est inclus", section_pricing_label: "✦ Plans",
     features_heading: "Ce qui est inclus",
-    hero_line1: "Arrêtez de manger des œufs tous les jours.",
+    hero_line1: "De vrais repas avec ce que vous avez déjà.",
     hero_line2: "Jamais seul avec Kitchen Alone.",
-    hero_subtitle: "Indiquez ce qu’il y a dans votre cuisine. Obtenez un vrai repas pour votre friteuse à air, micro-ondes ou grille-pain.",
+    hero_subtitle: "Indiquez ce qu’il y a dans votre cuisine. Obtenez un repas pensé pour votre friteuse à air, micro-ondes ou grille-pain.",
     hero_cta: "⬇ Télécharger sur App Store",
     hero_trust: "Gratuit pour commencer · 3 recettes par jour · sans inscription",
     chip_cook: "Cuisiner",
@@ -1569,7 +1582,7 @@ const i18n = {
     plans_see_all: "Voir les 5 plans",
     plans_show_fewer: "Afficher moins de plans",
     planweek_trial_note: "Plan Week propose un essai gratuit unique : un plan de 3 jours.",
-    final_cta_heading: "Cuisinez quelque chose de vrai ce soir.",
+    final_cta_heading: "Cuisinez quelque chose de vrai aujourd’hui.",
     stats_label: "✦ En chiffres",
     stat_recipes: "Recettes en base",
     stat_products: "Produits via scanner",
